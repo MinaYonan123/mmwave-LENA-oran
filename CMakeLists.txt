@@ -111,7 +111,12 @@ set(NS3_FILTER_MODULE_EXAMPLES_AND_TESTS
 
 # Include macros used below
 include(build-support/macros-and-definitions.cmake)
-include_directories(/usr/local/include/e2sim)
+# E2SIM headers location; overridable so builds against a prefix-installed
+# e2sim (e.g. in the ns-O-RAN-flexric outer project) resolve the matching
+# headers instead of a system installation that may shadow them.
+set(E2SIM_INCLUDE_DIR "/usr/local/include/e2sim" CACHE PATH
+    "E2SIM headers such as e2sim.hpp and encode_e2apv1.hpp")
+include_directories(${E2SIM_INCLUDE_DIR})
 
 # Scan module libraries
 subdirlist(libs_to_build ${CMAKE_CURRENT_SOURCE_DIR}/src)
